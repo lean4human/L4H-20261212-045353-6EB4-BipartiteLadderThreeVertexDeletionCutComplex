@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At five columns the odd Möbius case enters the domain, and the even circular case first enters at six columns.",
+      "clause": "size-and-universal-scope",
+      "conclusion": "The type assertion applies uniformly to every permitted size, including those beyond the two examples in Table Two.",
+      "definitions": "The integer sizes in the manuscript correspond bijectively to the natural numbers at least five used in Lean. The Boolean indexes the two listed constructions.",
+      "dependencies": "This clause uses natural number order, remainder modulo two and universal quantification. The bound also supplies a nonzero finite index for the graph.",
+      "hypotheses": "Section Nine, subsection Two starts with ladders having at least five columns, and its second question keeps that range for the bipartite cases.",
+      "nonvacuity": "Every integer at least five admits exactly one of the two seams under the parity restriction, so the size range is populated throughout.",
+      "quantifiers": "For each natural number at least five and each Boolean seam, the conclusion is required when that seam satisfies the bipartite parity condition.",
+      "scope_and_credit": "The size restriction is fixed by the four original authors in subsection Two, and the uniform two-circle type is the later Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd size five selects the twisted seam, and the even size six selects the untwisted seam. Both match the entries identified as bipartite in Table Two.",
+      "clause": "bipartite-family",
+      "conclusion": "The conclusion covers precisely the bipartite ladder families named in the second sentence of Question Nine dot Two.",
+      "definitions": "The false seam is the circular ladder and the true seam is the Möbius ladder. Remainders zero and one encode even and odd respectively.",
+      "dependencies": "The modulo two test implements the paper’s bipartiteness criterion directly for these two specified families of simple graphs.",
+      "hypotheses": "Lemma Two dot One characterizes bipartiteness by even column count for the circular ladder and odd column count for the Möbius ladder.",
+      "nonvacuity": "Each allowable size has one eligible seam, and there are infinitely many admissible sizes of either parity.",
+      "quantifiers": "Both seam values are quantified and the parity implication picks the bipartite ladder for every eligible column count.",
+      "scope_and_credit": "The graph classification is part of the original paper. The separate four-vertex question for the non-bipartite parity cases has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The type includes the first column and the last column in both rows. Distinct column and row labels yield distinct vertices.",
+      "clause": "vertex-set",
+      "conclusion": "These are the vertices of the actual ladder used in the cut complex and they also index the ambient realization coordinates.",
+      "definitions": "The finite column index represents the residues by zero through the last column. The Boolean labels represent the two physical rows.",
+      "dependencies": "The vertex set uses the finite index type, the Boolean type and their Cartesian product.",
+      "hypotheses": "Every eligible size has the two distinct row labels and the full set of columns of the source ladder.",
+      "nonvacuity": "The lower bound gives at least ten vertices, including the two vertices in column zero.",
+      "quantifiers": "For every eligible size, the vertex type ranges over every column and both physical rows.",
+      "scope_and_credit": "The paper specifies this coordinate description in Section One, subsection One. The choice of Lean types preserves the original physical row labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two Boolean values are distinct under negation, so each rung joins distinct vertices at every column including the seam endpoints.",
+      "clause": "rungs",
+      "conclusion": "The first disjunct gives exactly the paper’s within-column edges in the physical ladder.",
+      "definitions": "The first adjacency disjunct keeps the column fixed and negates the Boolean row.",
+      "dependencies": "Boolean negation and equality give the adjacency rule within the simple graph. Symmetry swaps the two row vertices.",
+      "hypotheses": "The graph has two row labels in every column. The size bound ensures the column index is nonempty.",
+      "nonvacuity": "Column zero exists at every allowed size and its pair of row vertices gives a rung.",
+      "quantifiers": "For each column, the two physical row labels are joined by one undirected rung.",
+      "scope_and_credit": "The rung rule is the one stated in Section One, subsection One by the four original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first ordinary rail starts at zero and the last starts at the penultimate column. Cyclic addition at the last column is used by the separate seam rule.",
+      "clause": "ordinary-rails",
+      "conclusion": "The ordinary rail rule provides exactly the within-row edges between successive columns away from the seam.",
+      "definitions": "On any ordinary rail the cyclic successor is ordinary addition by one and the row rule returns the same Boolean row.",
+      "dependencies": "The rule uses addition on finite indices, the conditional row selection and the forward and reverse adjacency disjuncts of the simple graph.",
+      "hypotheses": "The displayed index range makes the successor column exist before any wrapping occurs. It agrees with the paper’s upper bound at the penultimate column.",
+      "nonvacuity": "The lower size bound guarantees ordinary rail transitions and both rows are present at every allowed size.",
+      "quantifiers": "Every column before the last has a forward rail edge in each of the two rows. The reverse adjacency disjunct makes each rail edge undirected.",
+      "scope_and_credit": "The rail rule comes from the ladder convention given by the paper’s four authors in Section One, subsection One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality in the row rule holds at the last finite index only. The lower bound keeps the first and last columns distinct.",
+      "clause": "seam-edges",
+      "conclusion": "These are the paper’s two seam edges, with addition by the twist parameter interpreted modulo two on the row coordinate.",
+      "definitions": "At the final column the cyclic successor is zero. The Boolean row is preserved at the circular seam and negated at the Möbius seam.",
+      "dependencies": "The seam depends on the finite cyclic successor, the wrap test, Boolean negation, and the same undirected simple graph adjacency as the rails.",
+      "hypotheses": "The change of row requires both the wrap condition on the column and the true value of the twisted flag.",
+      "nonvacuity": "Both seam types occur for allowed sizes, and the two initial row labels give distinct edges across the seam in each case.",
+      "quantifiers": "For each row at the last column, the seam rule supplies one edge to the first column, with the reverse direction included by symmetry.",
+      "scope_and_credit": "The seam conventions are credited to the source definition. The later proof relabels the rows internally while its statement concerns this physical seam graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even at five columns the survivor set has seven vertices. The empty face contributes no point to the geometric realization.",
+      "clause": "cut-facets",
+      "conclusion": "The nonempty faces are precisely the downward closure of the complements specified as facets in the original definition.",
+      "definitions": "The survivor set is the complement of the deleted triple on the twice-column-count vertex set. Every allowed triple is a facet since the generators all have size three.",
+      "dependencies": "The representation uses finite sets, inclusion, complements as induced vertex predicates, and negated graph connectedness from Mathlib.",
+      "hypotheses": "The test uses disconnectedness of the induced graph on the surviving vertices. The size of the surviving set is twice the column count minus three.",
+      "nonvacuity": "Deleting the three neighbors of a vertex isolates that survivor and leaves other survivors, giving a facet in each eligible ladder.",
+      "quantifiers": "A nonempty face is admitted exactly when there exists a three-element deleted set containing it whose induced survivor graph is disconnected.",
+      "scope_and_credit": "The introduction defines these facets and subsection Two identifies them as neighborhoods. The neighborhood characterization is credited to the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates may vanish within a supporting face, so this model includes common boundaries of adjacent simplices. An empty support cannot have total mass one.",
+      "clause": "geometric-realization",
+      "conclusion": "This realizes the ordinary geometric realization to which the paper’s homotopy-type question refers.",
+      "definitions": "Nonnegativity, total mass one and vanishing outside a face describe its closed affine simplex. The subtype inherits the finite product subspace topology.",
+      "dependencies": "The definition depends on the real numbers, finite sums and the product and induced subtype topologies. The proof bridge uses the same coordinate conditions.",
+      "hypotheses": "The construction takes the nonempty faces of the cut complex for the physical ladder with the prescribed size and parity.",
+      "nonvacuity": "A coordinate vector with value one at any vertex belonging to a facet and zero elsewhere is a concrete point of the realization.",
+      "quantifiers": "Each point has a real coordinate at every ladder vertex and is required to be supported in at least one face of the complex.",
+      "scope_and_credit": "The paper asks for the homotopy type of the cut complex. The barycentric subtype is an explicit Lean model for that topological object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes the five-column Möbius ladder and the six-column circular ladder, as well as every larger admissible case.",
+      "clause": "two-circle-homotopy-type",
+      "conclusion": "Lean asserts the existence of a homotopy equivalence with the stated two circles, giving the explicit homotopy type asked for in the paper.",
+      "definitions": "The domain is the realization of the deleted-triple cut complex of the physical ladder. The target is the topological sum of two Mathlib unit circles.",
+      "dependencies": "Mathlib supplies the unit circle, the disjoint sum topology and homotopy equivalence. The submitted proof candidate invokes the fixed Trureturing theorem in the positive direction.",
+      "hypotheses": "The conclusion uses the same bound and bipartite parity in both families, with no additional assumptions on the ladder or the coefficient field.",
+      "nonvacuity": "Each allowed ladder yields a nonempty realization and each circle summand is inhabited. The proposition requires a homotopy equivalence for each case.",
+      "quantifiers": "The universal quantifiers and the parity implication precede the existence of a homotopy equivalence for each admissible ladder.",
+      "scope_and_credit": "The paper’s four authors posed the homotopy-type question and supplied the neighborhood description and finite homology data. Trureturing supplied the uniform two-circle answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bec20b454949c3d1404887ace6e4212d132cd1391fc1a0522a9caa7dbf7934aa",
+  "repository": "lean4human/L4H-20261212-045353-6EB4-BipartiteLadderThreeVertexDeletionCutComplex",
+  "reviewer_operation": "site-review-07Jtha5QK3AZmJc7MotpqacGWrukxTrp-V66VYnDMGE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In the fixed first arXiv version, the second sentence of Question Nine dot Two explicitly asks two homotopy-type questions at two cut indices. This proposition answers the three-vertex deletion index for every bipartite ladder in the size range set in the same subsection. The anchors together cover the size and parity, physical vertex labels and all edge types, disconnected induced survivor sets and their complements, the full geometric realization, and the claimed two-circle homotopy equivalence. The neighborhood description and the finite homology data are due to the paper’s four authors. The explicit uniform answer is due to Trureturing.",
+  "source_digest": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645",
+  "target_id": "proposition"
+}
