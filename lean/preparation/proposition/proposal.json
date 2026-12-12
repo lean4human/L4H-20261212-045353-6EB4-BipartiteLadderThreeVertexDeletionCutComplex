@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 5$ be an integer. Use the circular ladder $G=CL_n$ for even $n$ and the Möbius ladder $G=M_{2n}$ for odd $n$.",
+      "id": "size-and-universal-scope",
+      "lean_fragment": "∀ (n : ℕ) (hn : 5 ≤ n) (twisted : Bool),\n    (if twisted then n % 2 = 1 else n % 2 = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the circular ladder $G=CL_n$ for even $n$ and the Möbius ladder $G=M_{2n}$ for odd $n$.",
+      "id": "bipartite-family",
+      "lean_fragment": "(if twisted then n % 2 = 1 else n % 2 = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set is $V=\\{0,\\ldots,n-1\\}\\times\\{0,1\\}$.",
+      "id": "vertex-set",
+      "lean_fragment": "abbrev LadderCutVertex (n : ℕ) := Fin n × Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join $(i,0)$ to $(i,1)$ in every column.",
+      "id": "rungs",
+      "lean_fragment": "(v.1 = u.1 ∧ v.2 = !u.2) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le i<n-1$ and $r\\in\\{0,1\\}$, join $(i,r)$ to $(i+1,r)$.",
+      "id": "ordinary-rails",
+      "lean_fragment": "(v.1 = ladderCutNext u.1 ∧ v.2 = ladderCutRailRow twisted u.1 u.2) ∨\n    (u.1 = ladderCutNext v.1 ∧ u.2 = ladderCutRailRow twisted v.1 v.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At the seam, join $(n-1,r)$ to $(0,r)$ in the circular ladder and to $(0,1-r)$ in the Möbius ladder.",
+      "id": "seam-edges",
+      "lean_fragment": "def ladderCutRailRow {n : ℕ} (twisted : Bool) (i : Fin n) (row : Bool) : Bool :=\n  if i.val + 1 = n ∧ twisted = true then !row else row",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The facets of $\\Delta_{2n-3}(G)$ are the complements $V\\setminus S$ of sets $S$ of size $2n-3$ for which the induced subgraph $G[S]$ is disconnected.",
+      "id": "cut-facets",
+      "lean_fragment": "s.Nonempty ∧ ∃ d : Finset (LadderCutVertex n),\n        d.card = 3 ∧ ¬ (G.induce {v | v ∉ d}).Connected ∧ s ⊆ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the homotopy type of the geometric realization of the cut complex $\\Delta_{2n-3}(G)$ for every bipartite ladder in the range below.",
+      "id": "geometric-realization",
+      "lean_fragment": "def ladderCutCoordinates {n : ℕ} (K : PreAbstractSimplicialComplex (LadderCutVertex n)) :\n    Set (LadderCutVertex n → ℝ) :=\n  {x | ∃ s : Finset (LadderCutVertex n), s ∈ K ∧\n    (∀ v, 0 ≤ x v) ∧ (∑ v, x v) = 1 ∧ ∀ v, v ∉ s → x v = 0}\n\nabbrev LadderCutRealization {n : ℕ} (K : PreAbstractSimplicialComplex (LadderCutVertex n)) :=\n  ↥(ladderCutCoordinates K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that\n$$\n\\bigl|\\Delta_{2n-3}(G)\\bigr| \\simeq S^1 \\sqcup S^1,\n$$\nwhere $S^1$ is the unit circle, $\\sqcup$ denotes topological disjoint union, and $\\simeq$ denotes homotopy equivalence.",
+      "id": "two-circle-homotopy-type",
+      "lean_fragment": "Nonempty (LadderCutRealization (ladderTripleCut n hn twisted) ≃ₕ (Circle ⊕ Circle))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77b27acd87b5256c03704e51772ac06dedf9a66b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition supplies the same homotopy type for the two ladder families. The realization is homotopy equivalent to the topological disjoint union of two unit circles for every even circular ladder and every odd Möbius ladder in the stated range.",
+      "credit": "Anshu Agarwal, Biplab Basak, Utkarsh Dubey, and Debolina Ghosh posed this branch of Question Nine dot Two and established the neighborhood description and small case computations. Trureturing determined the uniform homotopy type using elementary simplicial collapses and identified the remaining cycles with two circles.",
+      "motivation": "The paper identifies the cut complex formed by deleting three vertices with the neighborhood complex. For bipartite ladders it finds two connected components and gives reduced Betti numbers for the smallest allowed examples. The question asks for the homotopy type at every allowed size.",
+      "statement": "Determine the homotopy type of the geometric realization of the cut complex $\\Delta_{2n-3}(G)$ for every bipartite ladder in the range below. Show that\n$$\n\\bigl|\\Delta_{2n-3}(G)\\bigr| \\simeq S^1 \\sqcup S^1,\n$$\nwhere $S^1$ is the unit circle, $\\sqcup$ denotes topological disjoint union, and $\\simeq$ denotes homotopy equivalence.",
+      "title": "Homotopy type of the three-vertex deletion cut complex of bipartite ladders"
+    },
+    "zh": {
+      "contribution": "这一命题统一给出两类二分梯图的答案。在规定范围内，每个偶数列环形梯图和每个奇数列莫比乌斯梯图的该复形的几何实现，都与两个单位圆的拓扑不交并同伦等价。",
+      "credit": "Anshu Agarwal、Biplab Basak、Utkarsh Dubey 和 Debolina Ghosh 提出了第九点二问的这个子问，证明了邻域复形的描述，并计算了小尺寸例子。Trureturing 用初等单纯塌缩确定了统一的同伦型，再把留下的两个循环实现分别识别为单位圆。",
+      "motivation": "原论文把三顶点删除割复形识别为邻域复形，说明二分梯图的该复形有两个连通分支，并计算了允许范围内最小例子的约化贝蒂数。原问要求确定所有允许尺寸的同伦型。",
+      "statement": "对下述范围内的每一个二分梯图，确定割复形 $\\Delta_{2n-3}(G)$ 的几何实现的同伦型。证明\n$$\n\\bigl|\\Delta_{2n-3}(G)\\bigr| \\simeq S^1 \\sqcup S^1,\n$$\n其中 $S^1$ 是单位圆，$\\sqcup$ 表示拓扑不交并，$\\simeq$ 表示同伦等价。",
+      "title": "二分梯图的三顶点删除割复形的同伦型"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-045353-6EB4-BipartiteLadderThreeVertexDeletionCutComplex",
+  "review_scope": {
+    "boundary_cases": "The first eligible Möbius ladder has five columns and the first eligible circular ladder has six. The seam connects the last column to the first and applies the row change in the Möbius case. A deleted triple leaves at least seven vertices.",
+    "correspondence": {
+      "conclusion": "For every ladder allowed by those hypotheses the realization admits a homotopy equivalence with the disjoint topological sum of two copies of the unit circle.",
+      "correspondence": "Taking the complement of the survivor set identifies each paper facet with a deleted triple. The explicit two-circle answer realizes the type requested by the original question for both allowed seams.",
+      "definitions": "The ladder has two physical rows indexed by columns. Its edges are rungs, rails and the specified seam. The cut faces are subsets of triples whose deletion leaves a disconnected induced graph. The geometric realization is the subspace of normalized nonnegative coordinates supported on a face.",
+      "hypotheses": "The column count is an integer at least five. The seam is untwisted at even column counts and twisted at odd column counts, exactly the bipartite cases of Lemma Two dot One.",
+      "reviewer": "site-review-07Jtha5QK3AZmJc7MotpqacGWrukxTrp-V66VYnDMGE",
+      "scope": "The proposition answers the independently specified three-vertex deletion index for bipartite ladders. The two four-vertex deletion questions in Question Nine dot Two and the shellability question have distinct conclusions and source coordinates.",
+      "source_statement": "The second index in the second sentence of Question Nine dot Two asks for the homotopy type of the three-vertex deletion cut complex of bipartite ladders. Section Nine, subsection Two sets the lower size bound at five."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib for finite simple graphs, induced connectedness, simplicial faces, real product and subtype topologies, the unit circle and homotopy equivalence. The fixed Trureturing declaration is a proof reference.",
+    "domains": "The size ranges over natural numbers at least five. The Boolean seam selects between the two graph constructions. Columns are a finite cyclic index, rows have two elements, faces are finite vertex sets, and realization coordinates are real.",
+    "nonvacuity": "The allowed sizes include both families, and every allowed size has one eligible seam. Each vertex has three distinct neighbors whose deletion isolates it while leaving other vertices, so the cut complex has a facet.",
+    "preparer": "site-publication-77b27acd87b5256c03704e51772ac06dedf9a66b",
+    "reviewer": "site-review-07Jtha5QK3AZmJc7MotpqacGWrukxTrp-V66VYnDMGE",
+    "source_sha256": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645",
+    "target_digest": "a8fc6b820f26df5c0356bea5128795ed2f5ac3a58bc4f3cf6e97ec871990472b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anshu Agarwal",
+      "Biplab Basak",
+      "Utkarsh Dubey",
+      "Debolina Ghosh"
+    ],
+    "locator": "Question Nine dot Two in Section Nine, subsection Two, the three-vertex deletion case for bipartite ladders.",
+    "path": "README.md",
+    "prior_credit": "The original paper identifies this cut complex with the neighborhood complex and computes reduced Betti numbers for small ladders. Trureturing determines its homotopy type uniformly by elementary simplicial collapses followed by a homeomorphism from the remaining two cycles to two disjoint circles.",
+    "revision": "77b27acd87b5256c03704e51772ac06dedf9a66b",
+    "sha256": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645"
+  },
+  "source_digest": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645",
+  "sources": {
+    "README.md": {
+      "sha256": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ContinuousMap\n\nabbrev LadderCutVertex (n : ℕ) := Fin n × Bool\n\ndef ladderCutNext {n : ℕ} [NeZero n] (i : Fin n) : Fin n :=\n  i + 1\n\nprivate theorem ladderCutNext_ne {n : ℕ} [NeZero n] (hn : 2 ≤ n) (i : Fin n) :\n    ladderCutNext i ≠ i := by\n  intro h\n  have hlarge : 1 < n := by omega\n  have hval : (ladderCutNext i).val = (i.val + 1) % n := by\n    simp [ladderCutNext, Fin.val_add, Nat.mod_eq_of_lt hlarge]\n  rw [h] at hval\n  have hi := i.isLt\n  by_cases hlt : i.val + 1 < n\n  · rw [Nat.mod_eq_of_lt hlt] at hval\n    omega\n  · have hwrap : i.val + 1 = n := by omega\n    rw [hwrap, Nat.mod_self] at hval\n    omega\n\ndef ladderCutRailRow {n : ℕ} (twisted : Bool) (i : Fin n) (row : Bool) : Bool :=\n  if i.val + 1 = n ∧ twisted = true then !row else row\n\ndef ladderCutGraph (n : ℕ) [NeZero n] (twisted : Bool) (hn : 2 ≤ n) :\n    SimpleGraph (LadderCutVertex n) where\n  Adj u v :=\n    (v.1 = u.1 ∧ v.2 = !u.2) ∨\n    (v.1 = ladderCutNext u.1 ∧ v.2 = ladderCutRailRow twisted u.1 u.2) ∨\n    (u.1 = ladderCutNext v.1 ∧ u.2 = ladderCutRailRow twisted v.1 v.2)\n  symm := ⟨by\n    intro u v h\n    rcases h with ⟨hcol, hrow⟩ | h | h\n    · exact Or.inl ⟨hcol.symm, by simp [hrow]⟩\n    · exact Or.inr (Or.inr h)\n    · exact Or.inr (Or.inl h)⟩\n  loopless := ⟨by\n    intro u h\n    rcases h with ⟨_, hrow⟩ | ⟨hcol, _⟩ | ⟨hcol, _⟩\n    · cases u.2 <;> simp at hrow\n    · exact ladderCutNext_ne hn u.1 hcol.symm\n    · exact ladderCutNext_ne hn u.1 hcol.symm⟩\n\ndef ladderTripleCut (n : ℕ) (hn : 5 ≤ n) (twisted : Bool) :\n    PreAbstractSimplicialComplex (LadderCutVertex n) :=\n  letI : NeZero n := ⟨by omega⟩\n  let G := ladderCutGraph n twisted (by omega)\n  { faces := {s | s.Nonempty ∧ ∃ d : Finset (LadderCutVertex n),\n        d.card = 3 ∧ ¬ (G.induce {v | v ∉ d}).Connected ∧ s ⊆ d}\n    isRelLowerSet_faces := by\n      rintro s ⟨hs, d, hd, hdis, hsub⟩\n      exact ⟨hs, fun _ hts ht => ⟨ht, d, hd, hdis, hts.trans hsub⟩⟩ }\n\ndef ladderCutCoordinates {n : ℕ} (K : PreAbstractSimplicialComplex (LadderCutVertex n)) :\n    Set (LadderCutVertex n → ℝ) :=\n  {x | ∃ s : Finset (LadderCutVertex n), s ∈ K ∧\n    (∀ v, 0 ≤ x v) ∧ (∑ v, x v) = 1 ∧ ∀ v, v ∉ s → x v = 0}\n\nabbrev LadderCutRealization {n : ℕ} (K : PreAbstractSimplicialComplex (LadderCutVertex n)) :=\n  ↥(ladderCutCoordinates K)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 5 ≤ n) (twisted : Bool),\n    (if twisted then n % 2 = 1 else n % 2 = 0) →\n    Nonempty (LadderCutRealization (ladderTripleCut n hn twisted) ≃ₕ (Circle ⊕ Circle))\n",
+    "state": "preparing",
+    "target_digest": "a8fc6b820f26df5c0356bea5128795ed2f5ac3a58bc4f3cf6e97ec871990472b"
+  },
+  "target_id": "proposition"
+}
