@@ -24,6 +24,30 @@
           "value": "这给出两类二分梯图在三顶点删除情形下的完整同伦型，把论文中的有限例子同调计算推进为适用于所有允许尺寸的拓扑描述。"
         }
       },
+      "review": {
+        "boundary_cases": "The first eligible Möbius ladder has five columns and the first eligible circular ladder has six. The seam connects the last column to the first and applies the row change in the Möbius case. A deleted triple leaves at least seven vertices.",
+        "correspondence": {
+          "conclusion": "For every ladder allowed by those hypotheses the realization admits a homotopy equivalence with the disjoint topological sum of two copies of the unit circle.",
+          "correspondence": "Taking the complement of the survivor set identifies each paper facet with a deleted triple. The explicit two-circle answer realizes the type requested by the original question for both allowed seams.",
+          "definitions": "The ladder has two physical rows indexed by columns. Its edges are rungs, rails and the specified seam. The cut faces are subsets of triples whose deletion leaves a disconnected induced graph. The geometric realization is the subspace of normalized nonnegative coordinates supported on a face.",
+          "hypotheses": "The column count is an integer at least five. The seam is untwisted at even column counts and twisted at odd column counts, exactly the bipartite cases of Lemma Two dot One.",
+          "reviewer": "site-review-07Jtha5QK3AZmJc7MotpqacGWrukxTrp-V66VYnDMGE",
+          "scope": "The proposition answers the independently specified three-vertex deletion index for bipartite ladders. The two four-vertex deletion questions in Question Nine dot Two and the shellability question have distinct conclusions and source coordinates.",
+          "source_statement": "The second index in the second sentence of Question Nine dot Two asks for the homotopy type of the three-vertex deletion cut complex of bipartite ladders. Section Nine, subsection Two sets the lower size bound at five."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib for finite simple graphs, induced connectedness, simplicial faces, real product and subtype topologies, the unit circle and homotopy equivalence. The fixed Trureturing declaration is a proof reference.",
+        "domains": "The size ranges over natural numbers at least five. The Boolean seam selects between the two graph constructions. Columns are a finite cyclic index, rows have two elements, faces are finite vertex sets, and realization coordinates are real.",
+        "evidence": {
+          "audit_sha256": "87778a54dae26fca2c3b1ff1857a955b2be27da3c357d234b4c88ecc0d6f131d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bec20b454949c3d1404887ace6e4212d132cd1391fc1a0522a9caa7dbf7934aa"
+        },
+        "nonvacuity": "The allowed sizes include both families, and every allowed size has one eligible seam. Each vertex has three distinct neighbors whose deletion isolates it while leaving other vertices, so the cut complex has a facet.",
+        "preparer": "site-publication-77b27acd87b5256c03704e51772ac06dedf9a66b",
+        "reviewer": "site-review-07Jtha5QK3AZmJc7MotpqacGWrukxTrp-V66VYnDMGE",
+        "source_sha256": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645",
+        "target_digest": "a8fc6b820f26df5c0356bea5128795ed2f5ac3a58bc4f3cf6e97ec871990472b"
+      },
       "source": {
         "authors": [
           "Anshu Agarwal",
@@ -37,7 +61,7 @@
         "revision": "77b27acd87b5256c03704e51772ac06dedf9a66b",
         "sha256": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8fc6b820f26df5c0356bea5128795ed2f5ac3a58bc4f3cf6e97ec871990472b"
     }
   }
