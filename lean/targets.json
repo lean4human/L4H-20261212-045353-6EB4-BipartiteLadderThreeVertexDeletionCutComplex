@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-045353-6EB4-BipartiteLadderThreeVertexDeletionCutComplex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the homotopy type of the geometric realization of the cut complex $\\Delta_{2n-3}(G)$ for every bipartite ladder in the range below. Show that\n$$\n\\bigl|\\Delta_{2n-3}(G)\\bigr| \\simeq S^1 \\sqcup S^1,\n$$\nwhere $S^1$ is the unit circle, $\\sqcup$ denotes topological disjoint union, and $\\simeq$ denotes homotopy equivalence.",
+          "title": "Homotopy type of the three-vertex deletion cut complex of bipartite ladders",
+          "value": "This gives the full homotopy type for both bipartite ladder families at the three-vertex deletion index and extends the paper's finite homology computations to a uniform topological description."
+        },
+        "zh": {
+          "statement": "对下述范围内的每一个二分梯图，确定割复形 $\\Delta_{2n-3}(G)$ 的几何实现的同伦型。证明\n$$\n\\bigl|\\Delta_{2n-3}(G)\\bigr| \\simeq S^1 \\sqcup S^1,\n$$\n其中 $S^1$ 是单位圆，$\\sqcup$ 表示拓扑不交并，$\\simeq$ 表示同伦等价。",
+          "title": "二分梯图的三顶点删除割复形的同伦型",
+          "value": "这给出两类二分梯图在三顶点删除情形下的完整同伦型，把论文中的有限例子同调计算推进为适用于所有允许尺寸的拓扑描述。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anshu Agarwal",
+          "Biplab Basak",
+          "Utkarsh Dubey",
+          "Debolina Ghosh"
+        ],
+        "locator": "Question Nine dot Two in Section Nine, subsection Two, the three-vertex deletion case for bipartite ladders.",
+        "path": "README.md",
+        "prior_credit": "The original paper identifies this cut complex with the neighborhood complex and computes reduced Betti numbers for small ladders. Trureturing determines its homotopy type uniformly by elementary simplicial collapses followed by a homeomorphism from the remaining two cycles to two disjoint circles.",
+        "revision": "77b27acd87b5256c03704e51772ac06dedf9a66b",
+        "sha256": "4beddf675f1aa3baedf3ebd10e7d87fe8ac3cb1eecd827803e55d23003d0b645"
+      },
+      "state": "preparing",
+      "target_digest": "a8fc6b820f26df5c0356bea5128795ed2f5ac3a58bc4f3cf6e97ec871990472b"
+    }
+  }
 }
